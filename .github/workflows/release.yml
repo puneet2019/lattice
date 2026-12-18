@@ -20,8 +20,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Rust (stable, universal targets)
-        uses: dtolnay/rust-toolchain@stable
+      - name: Setup Rust (1.100.1, universal targets)
+        uses: dtolnay/rust-toolchain@1.100.1
         with:
           targets: aarch64-apple-darwin,x86_64-apple-darwin,wasm32-unknown-unknown
 
@@ -43,10 +43,10 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
 
       - name: Install Tauri CLI
-        run: cargo install tauri-cli --version "^2" --locked
+        run: cargo install tauri-cli --version 2.13.1 --locked
 
       - name: Install wasm-pack
-        run: cargo install wasm-pack --version "^0.15" --locked
+        run: cargo install wasm-pack --version 0.15.2 --locked
 
       - name: Build WASM package
         run: make wasm
