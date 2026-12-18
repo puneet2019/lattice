@@ -54,7 +54,7 @@ Grab the latest `.dmg` from [Releases](https://github.com/puneet2019/lattice/rel
 
 ### Build from Source
 
-Requires macOS 13+, Rust stable ([rustup](https://rustup.rs)), and Node.js 20+.
+Requires macOS 13+, Rust stable ([rustup](https://rustup.rs)), and Node.js 26.15.1+.
 
 ```sh
 git clone https://github.com/puneet2019/lattice.git

@@ -8,7 +8,7 @@ Thanks for your interest in contributing to Lattice! This document explains how 
 
 - macOS 13 (Ventura) or later
 - Rust stable (via [rustup](https://rustup.rs))
-- Node.js 20+ (for the SolidJS frontend)
+- Node.js 26.15.1+ (for the SolidJS frontend)
 - Xcode Command Line Tools (`xcode-select --install`)
 
 ### Setup
