@@ -4,7 +4,7 @@ FROM rust:1.84-bookworm
 
 # Install Node 26 via NodeSource
 RUN curl -fsSL https://deb.nodesource.com/setup_26.x | bash - \
-    && apt-get install -y nodejs
+    && apt-get install -y nodejs=26.15.1-1nodesource1
 
 # Tauri Linux dependencies (WebKit2GTK + build tools)
 RUN apt-get update && apt-get install -y --no-install-recommends \
