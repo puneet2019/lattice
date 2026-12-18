@@ -1,10 +1,10 @@
 # Lattice dev container
-# Rust 1.84 on Debian Bookworm + Node 24 + Tauri Linux dependencies
-FROM rust:1.84-bookworm
+# Rust 1.100.1 on Debian Bookworm + Node 26 + Tauri Linux dependencies
+FROM rust:1.100.1-bookworm
 
-# Install Node 24 via NodeSource
-RUN curl -fsSL https://deb.nodesource.com/setup_24.x | bash - \
-    && apt-get install -y nodejs
+# Install Node 26 via NodeSource
+RUN curl -fsSL https://deb.nodesource.com/setup_26.x | bash - \
+    && apt-get install -y nodejs=26.15.1-1nodesource1
 
 # Tauri Linux dependencies (WebKit2GTK + build tools)
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -25,7 +25,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Tauri CLI
-RUN cargo install tauri-cli --version "^2"
+RUN cargo install tauri-cli --version 2.13.1 --locked
+RUN cargo install wasm-pack --version 0.15.2 --locked
 
 # Install cargo tools
 RUN rustup component add rustfmt clippy
@@ -35,6 +36,8 @@ WORKDIR /workspace
 # Pre-cache dependencies by copying manifests first
 COPY Cargo.toml Cargo.lock* ./
 COPY crates/ crates/
+COPY src-tauri/ src-tauri/
+COPY tests/ tests/
 RUN cargo fetch
 
 CMD ["bash"]
